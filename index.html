@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>BLOCK AI — Video Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">▣</span> BLOCK <b>AI</b></a>
+    <span class="tag">FREE BROWSER STUDIO</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR STORY. YOUR WORDS. YOUR VIDEO.</p>
+      <h1>Make block-style story videos.</h1>
+      <p class="sub">Write the story, choose the exact phrases your characters say, add narration and sound, then create a video in your browser.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor">
+        <div class="section-heading"><div><span class="step">01</span><h2>Your story</h2></div><span class="muted">You control the words</span></div>
+
+        <label for="videoTitle">Video title</label>
+        <input id="videoTitle" maxlength="90" placeholder="Example: The Noob Who Became a Millionaire">
+
+        <label for="story">Story / scene instructions</label>
+        <textarea id="story" rows="4" placeholder="Describe what happens. Example: A poor noob finds a mysterious key, enters an abandoned mansion, and discovers a secret..."></textarea>
+
+        <label for="narration">Storyteller narration <span class="hint">What the narrator says</span></label>
+        <textarea id="narration" rows="4" placeholder="Long ago, in a small Roblox town, there lived a noob who had nothing..."></textarea>
+
+        <label for="dialogue">Important character phrases <span class="hint">One line per phrase</span></label>
+        <textarea id="dialogue" rows="4" placeholder="Noob: Wait... what is that?\nFriend: Don't touch it!\nVillain: You should never have come here."></textarea>
+        <p class="tiny">Use <b>Character:</b> words format. These are treated as your chosen dialogue, not replaced with invented lines.</p>
+
+        <div class="two-col">
+          <div>
+            <label for="duration">Video length</label>
+            <select id="duration">
+              <option value="30">30 seconds</option>
+              <option value="40" selected>40 seconds</option>
+              <option value="50">50 seconds</option>
+              <option value="60">1 minute</option>
+              <option value="90">1 minute 30 seconds</option>
+              <option value="120">2 minutes</option>
+              <option value="180">3 minutes</option>
+              <option value="300">5 minutes</option>
+            </select>
+          </div>
+          <div>
+            <label for="visualStyle">Visual style</label>
+            <select id="visualStyle">
+              <option value="adventure">Roblox adventure</option>
+              <option value="obby">Obby / gameplay</option>
+              <option value="mystery">Mystery / spooky</option>
+              <option value="comedy">Funny story</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-heading audio-heading"><div><span class="step">02</span><h2>Sound & voices</h2></div></div>
+        <div class="checks">
+          <label class="check"><input id="musicOn" type="checkbox" checked> Background music</label>
+          <label class="check"><input id="effectsOn" type="checkbox" checked> Sound effects</label>
+          <label class="check"><input id="voiceOn" type="checkbox" checked> Browser voice preview</label>
+        </div>
+        <div class="audio-uploads">
+          <div>
+            <label for="voiceFile">Your recorded narration / character voices <span class="hint">MP3, WAV, OGG</span></label>
+            <input id="voiceFile" class="file-input" type="file" accept="audio/*">
+            <p id="voiceFileName" class="file-name">No voice track selected</p>
+          </div>
+          <div>
+            <label for="musicFile">Your background music <span class="hint">MP3, WAV, OGG</span></label>
+            <input id="musicFile" class="file-input" type="file" accept="audio/*">
+            <p id="musicFileName" class="file-name">No music track selected</p>
+          </div>
+        </div>
+        <p class="notice"><b>Free, no API key:</b> add your own recorded voice and music files here. Uploaded tracks play in the preview and are mixed into the exported WebM. If you do not upload audio, the browser can speak your script in preview and the project can add simple generated sound effects. Browser text-to-speech itself cannot be captured reliably in the exported video.</p>
+
+        <button id="buildBtn" class="primary">✦ Build my video</button>
+        <p id="status" class="status" role="status">Ready when you are.</p>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-heading"><div><span class="step">03</span><h2>Preview</h2></div><span class="live-dot">● LOCAL</span></div>
+        <div class="stage-wrap">
+          <canvas id="stage" width="960" height="540" aria-label="Video preview"></canvas>
+          <div class="stage-overlay" id="emptyState">
+            <div class="play-symbol">▶</div>
+            <b>Your story will appear here</b>
+            <span>Fill in your story and press Build my video.</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button id="playBtn" class="secondary" disabled>▶ Play preview</button>
+          <button id="stopBtn" class="secondary" disabled>■ Stop</button>
+          <button id="downloadBtn" class="download" disabled>↓ Export WebM</button>
+        </div>
+        <div class="progress-track"><div id="progress" class="progress"></div></div>
+        <div class="time-row"><span id="timeNow">00:00</span><span id="timeTotal">00:40</span></div>
+        <div class="script-box">
+          <h3>Scene plan <span class="hint">Generated from your supplied story and phrases</span></h3>
+          <div id="sceneList" class="scene-list"><p class="muted">Your scene plan will appear after you build the video.</p></div>
+        </div>
+      </section>
+    </div>
+    <footer>BLOCK AI is a free, browser-based starter project. No account or paid API is required. <span>Made for your stories.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
